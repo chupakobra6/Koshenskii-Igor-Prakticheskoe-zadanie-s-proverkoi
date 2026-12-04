@@ -1,0 +1,7 @@
+\set ON_ERROR_STOP on
+SET TIME ZONE 'UTC';
+\ir 01_schema.sql
+\ir 02_demo.sql
+\ir 03_analytics.sql
+\ir 04_warehouse.sql
+\ir 06_indexes.sql

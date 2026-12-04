@@ -1,0 +1,450 @@
+{
+  "postgresql_version": "PostgreSQL 18.7 on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.5), 64-bit",
+  "fixture_rows": {
+    "app_user": 5,
+    "workspace": 2,
+    "workspace_member": 5,
+    "board": 4,
+    "object_type": 3,
+    "board_object": 5,
+    "event_type": 3,
+    "board_event": 11
+  },
+  "queries": {
+    "cte": [
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "edits": 4,
+        "editors": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "edits": 2,
+        "editors": 1
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "edits": 0,
+        "editors": 0
+      }
+    ],
+    "join": [
+      {
+        "board_id": 1,
+        "board_title": "Алгебра",
+        "event_id": 2,
+        "occurred_at": "2026-11-24T00:00:00.000Z",
+        "actor": "Елена",
+        "action": "Изменение объекта",
+        "object_type": "Заметка"
+      },
+      {
+        "board_id": 1,
+        "board_title": "Алгебра",
+        "event_id": 3,
+        "occurred_at": "2026-11-24T10:00:00.000Z",
+        "actor": "Елена",
+        "action": "Перемещение объекта",
+        "object_type": "Заметка"
+      },
+      {
+        "board_id": 1,
+        "board_title": "Алгебра",
+        "event_id": 4,
+        "occurred_at": "2026-11-24T11:00:00.000Z",
+        "actor": "Гость",
+        "action": "Открытие доски",
+        "object_type": null
+      },
+      {
+        "board_id": 1,
+        "board_title": "Алгебра",
+        "event_id": 5,
+        "occurred_at": "2026-11-26T13:15:00.000Z",
+        "actor": "Кирилл",
+        "action": "Изменение объекта",
+        "object_type": "Изображение"
+      },
+      {
+        "board_id": 1,
+        "board_title": "Алгебра",
+        "event_id": 6,
+        "occurred_at": "2026-11-29T12:00:00.000Z",
+        "actor": "Кирилл",
+        "action": "Изменение объекта",
+        "object_type": "Изображение"
+      },
+      {
+        "board_id": 2,
+        "board_title": "Физика",
+        "event_id": 7,
+        "occurred_at": "2026-11-24T13:00:00.000Z",
+        "actor": "Мария",
+        "action": "Изменение объекта",
+        "object_type": "Штрих"
+      },
+      {
+        "board_id": 2,
+        "board_title": "Физика",
+        "event_id": 8,
+        "occurred_at": "2026-11-24T13:15:00.000Z",
+        "actor": "Мария",
+        "action": "Перемещение объекта",
+        "object_type": "Заметка"
+      },
+      {
+        "board_id": 2,
+        "board_title": "Физика",
+        "event_id": 9,
+        "occurred_at": "2026-11-30T20:00:00.000Z",
+        "actor": "Гость",
+        "action": "Открытие доски",
+        "object_type": null
+      },
+      {
+        "board_id": 3,
+        "board_title": "Черновики",
+        "event_id": null,
+        "occurred_at": null,
+        "actor": null,
+        "action": null,
+        "object_type": null
+      }
+    ],
+    "windows": [
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-24",
+        "edits": 2,
+        "previous_day_edits": null,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-25",
+        "edits": 0,
+        "previous_day_edits": 2,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-26",
+        "edits": 1,
+        "previous_day_edits": 0,
+        "cumulative_edits": 3
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-27",
+        "edits": 0,
+        "previous_day_edits": 1,
+        "cumulative_edits": 3
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-28",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 3
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-29",
+        "edits": 1,
+        "previous_day_edits": 0,
+        "cumulative_edits": 4
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "utc_day": "2026-11-30",
+        "edits": 0,
+        "previous_day_edits": 1,
+        "cumulative_edits": 4
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-24",
+        "edits": 2,
+        "previous_day_edits": null,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-25",
+        "edits": 0,
+        "previous_day_edits": 2,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-26",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-27",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-28",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-29",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "utc_day": "2026-11-30",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 2
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-24",
+        "edits": 0,
+        "previous_day_edits": null,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-25",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-26",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-27",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-28",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-29",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "utc_day": "2026-11-30",
+        "edits": 0,
+        "previous_day_edits": 0,
+        "cumulative_edits": 0
+      }
+    ]
+  },
+  "warehouse": {
+    "total_events": 11,
+    "no_object_events": 2,
+    "weekly_edits": [
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "edits": 4
+      },
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "edits": 2
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "edits": 0
+      }
+    ],
+    "reconciled": true
+  },
+  "checks": "OK: UNIQUE, NOT NULL, составной FK, CHECK и повторная пересборка звезды",
+  "benchmark": {
+    "event_rows": 300011,
+    "index_bytes": 7282688,
+    "result_equivalent": true,
+    "variants": [
+      {
+        "name": "UTC-дата, без индекса",
+        "execution_ms": [
+          24.114,
+          23.79,
+          25.142,
+          24.368,
+          23.505
+        ],
+        "median_ms": 24.114,
+        "shared_hit_blocks": 2504,
+        "shared_read_blocks": 0,
+        "scan": "Seq Scan",
+        "index_condition": null,
+        "scan_rows": 9240,
+        "scan_loops": 1,
+        "rows_removed_by_filter": 290771,
+        "plan_excerpt": [
+          "  Buffers: shared hit=2504",
+          "        Buffers: shared hit=2504",
+          "              Buffers: shared hit=2504",
+          "                    Buffers: shared hit=2504",
+          "                          Rows Removed by Join Filter: 25872",
+          "                          Buffers: shared hit=2504",
+          "                                Rows Removed by Join Filter: 1",
+          "                                Buffers: shared hit=3",
+          "                                      Buffers: shared hit=2",
+          "                                      Buffers: shared hit=1",
+          "                                            Rows Removed by Filter: 1",
+          "                                            Buffers: shared hit=1",
+          "                                Buffers: shared hit=2501",
+          "                                ->  Seq Scan on board_event e  (cost=0.00..10751.30 rows=1202 width=16) (actual rows=9240.00 loops=1)",
+          "                                      Rows Removed by Filter: 290771",
+          "                                      Buffers: shared hit=2501",
+          "  Buffers: shared hit=4",
+          "Execution Time: 24.147 ms"
+        ]
+      },
+      {
+        "name": "Диапазон времени, без индекса",
+        "execution_ms": [
+          15.793,
+          15.331,
+          15.651,
+          15.428,
+          15.616
+        ],
+        "median_ms": 15.616,
+        "shared_hit_blocks": 2503,
+        "shared_read_blocks": 0,
+        "scan": "Seq Scan",
+        "index_condition": null,
+        "scan_rows": 9240,
+        "scan_loops": 1,
+        "rows_removed_by_filter": 290771,
+        "plan_excerpt": [
+          "  Buffers: shared hit=2503",
+          "        Buffers: shared hit=2503",
+          "              Buffers: shared hit=2503",
+          "                    Buffers: shared hit=2503",
+          "                          Buffers: shared hit=2503",
+          "                          ->  Seq Scan on board_event e  (cost=0.00..7751.19 rows=9714 width=16) (actual rows=9240.00 loops=1)",
+          "                                Rows Removed by Filter: 290771",
+          "                                Buffers: shared hit=2501",
+          "                                Buffers: shared hit=2",
+          "                                      Rows Removed by Join Filter: 1",
+          "                                      Buffers: shared hit=2",
+          "                                            Rows Removed by Filter: 1",
+          "                                            Buffers: shared hit=1",
+          "                                            Buffers: shared hit=1",
+          "  Buffers: shared hit=4",
+          "Execution Time: 15.202 ms"
+        ]
+      },
+      {
+        "name": "Диапазон времени, частичный индекс",
+        "execution_ms": [
+          1.369,
+          1.956,
+          1.86,
+          1.433,
+          1.392
+        ],
+        "median_ms": 1.433,
+        "shared_hit_blocks": 2551,
+        "shared_read_blocks": 0,
+        "scan": "Bitmap Heap Scan + Bitmap Index Scan",
+        "index_condition": "((occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at < '2026-12-01 00:00:00+00'::timestamp with time zone))",
+        "scan_rows": 9240,
+        "scan_loops": 1,
+        "rows_removed_by_filter": 0,
+        "plan_excerpt": [
+          "  Buffers: shared hit=2551",
+          "        Buffers: shared hit=2551",
+          "              Buffers: shared hit=2551",
+          "                    Buffers: shared hit=2551",
+          "                          Buffers: shared hit=2551",
+          "                          ->  Bitmap Heap Scan on board_event e  (cost=245.23..2916.22 rows=9714 width=16) (actual rows=9240.00 loops=1)",
+          "                                Buffers: shared hit=2549",
+          "                                ->  Bitmap Index Scan on board_event_edits_board_time_idx  (cost=0.00..242.80 rows=9714 width=0) (actual rows=9240.00 loops=1)",
+          "                                      Index Cond: ((occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at < '2026-12-01 00:00:00+00'::timestamp with time zone))",
+          "                                      Buffers: shared hit=49",
+          "                                Buffers: shared hit=2",
+          "                                      Rows Removed by Join Filter: 1",
+          "                                      Buffers: shared hit=2",
+          "                                            Rows Removed by Filter: 1",
+          "                                            Buffers: shared hit=1",
+          "                                            Buffers: shared hit=1",
+          "  Buffers: shared hit=4",
+          "Execution Time: 1.473 ms"
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "board_id": 2,
+        "title": "Физика",
+        "edits": 926,
+        "editors": 2
+      },
+      {
+        "board_id": 1,
+        "title": "Алгебра",
+        "edits": 922,
+        "editors": 2
+      },
+      {
+        "board_id": 3,
+        "title": "Черновики",
+        "edits": 0,
+        "editors": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+UTC-дата, без индекса
+Limit  (cost=10837.55..10837.56 rows=4 width=34) (actual rows=3.00 loops=1)
+  Buffers: shared hit=2504
+  ->  Sort  (cost=10837.55..10837.56 rows=4 width=34) (actual rows=3.00 loops=1)
+        Sort Key: (count(e.event_id)) DESC, b.board_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2504
+        ->  GroupAggregate  (cost=2706.44..10837.51 rows=4 width=34) (actual rows=3.00 loops=1)
+              Group Key: b.board_id
+              Buffers: shared hit=2504
+              ->  Incremental Sort  (cost=2706.44..10832.97 rows=601 width=30) (actual rows=1849.00 loops=1)
+                    Sort Key: b.board_id, e.actor_id
+                    Presorted Key: b.board_id
+                    Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+                    Pre-sorted Groups: 2  Sort Method: quicksort  Average Memory: 75kB  Peak Memory: 75kB
+                    Buffers: shared hit=2504
+                    ->  Nested Loop Left Join  (cost=0.13..10803.64 rows=601 width=30) (actual rows=1849.00 loops=1)
+                          Join Filter: (e.board_id = b.board_id)
+                          Rows Removed by Join Filter: 25872
+                          Buffers: shared hit=2504
+                          ->  Nested Loop  (cost=0.13..13.28 rows=2 width=18) (actual rows=3.00 loops=1)
+                                Join Filter: (w.workspace_id = b.workspace_id)
+                                Rows Removed by Join Filter: 1
+                                Buffers: shared hit=3
+                                ->  Index Scan using board_pkey on board b  (cost=0.13..12.19 rows=4 width=22) (actual rows=4.00 loops=1)
+                                      Index Searches: 1
+                                      Buffers: shared hit=2
+                                ->  Materialize  (cost=0.00..1.03 rows=1 width=4) (actual rows=1.00 loops=4)
+                                      Storage: Memory  Maximum Storage: 17kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on workspace w  (cost=0.00..1.02 rows=1 width=4) (actual rows=1.00 loops=1)
+                                            Filter: (slug = 'school'::text)
+                                            Rows Removed by Filter: 1
+                                            Buffers: shared hit=1
+                          ->  Materialize  (cost=0.00..10757.31 rows=1202 width=16) (actual rows=9240.00 loops=3)
+                                Storage: Memory  Maximum Storage: 489kB
+                                Buffers: shared hit=2501
+                                ->  Seq Scan on board_event e  (cost=0.00..10751.30 rows=1202 width=16) (actual rows=9240.00 loops=1)
+                                      Filter: ((event_code = ANY ('{object_edit,object_move}'::text[])) AND (((occurred_at AT TIME ZONE 'UTC'::text))::date >= '2026-11-24'::date) AND (((occurred_at AT TIME ZONE 'UTC'::text))::date < '2026-12-01'::date))
+                                      Rows Removed by Filter: 290771
+                                      Buffers: shared hit=2501
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.116 ms
+Execution Time: 24.147 ms
+
+Диапазон времени, без индекса
+Limit  (cost=8184.37..8184.38 rows=4 width=34) (actual rows=3.00 loops=1)
+  Buffers: shared hit=2503
+  ->  Sort  (cost=8184.37..8184.38 rows=4 width=34) (actual rows=3.00 loops=1)
+        Sort Key: (count(e.event_id)) DESC, b.board_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2503
+        ->  GroupAggregate  (cost=8135.72..8184.33 rows=4 width=34) (actual rows=3.00 loops=1)
+              Group Key: b.board_id
+              Buffers: shared hit=2503
+              ->  Sort  (cost=8135.72..8147.86 rows=4857 width=30) (actual rows=1849.00 loops=1)
+                    Sort Key: b.board_id, e.actor_id
+                    Sort Method: quicksort  Memory: 150kB
+                    Buffers: shared hit=2503
+                    ->  Hash Right Join  (cost=2.14..7838.33 rows=4857 width=30) (actual rows=1849.00 loops=1)
+                          Hash Cond: (e.board_id = b.board_id)
+                          Buffers: shared hit=2503
+                          ->  Seq Scan on board_event e  (cost=0.00..7751.19 rows=9714 width=16) (actual rows=9240.00 loops=1)
+                                Filter: ((event_code = ANY ('{object_edit,object_move}'::text[])) AND (occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at < '2026-12-01 00:00:00+00'::timestamp with time zone))
+                                Rows Removed by Filter: 290771
+                                Buffers: shared hit=2501
+                          ->  Hash  (cost=2.11..2.11 rows=2 width=18) (actual rows=3.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=2
+                                ->  Nested Loop  (cost=0.00..2.11 rows=2 width=18) (actual rows=3.00 loops=1)
+                                      Join Filter: (w.workspace_id = b.workspace_id)
+                                      Rows Removed by Join Filter: 1
+                                      Buffers: shared hit=2
+                                      ->  Seq Scan on workspace w  (cost=0.00..1.02 rows=1 width=4) (actual rows=1.00 loops=1)
+                                            Filter: (slug = 'school'::text)
+                                            Rows Removed by Filter: 1
+                                            Buffers: shared hit=1
+                                      ->  Seq Scan on board b  (cost=0.00..1.04 rows=4 width=22) (actual rows=4.00 loops=1)
+                                            Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.133 ms
+Execution Time: 15.202 ms
+
+Диапазон времени, частичный индекс
+Limit  (cost=3349.40..3349.41 rows=4 width=34) (actual rows=3.00 loops=1)
+  Buffers: shared hit=2551
+  ->  Sort  (cost=3349.40..3349.41 rows=4 width=34) (actual rows=3.00 loops=1)
+        Sort Key: (count(e.event_id)) DESC, b.board_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2551
+        ->  GroupAggregate  (cost=3300.75..3349.36 rows=4 width=34) (actual rows=3.00 loops=1)
+              Group Key: b.board_id
+              Buffers: shared hit=2551
+              ->  Sort  (cost=3300.75..3312.89 rows=4857 width=30) (actual rows=1849.00 loops=1)
+                    Sort Key: b.board_id, e.actor_id
+                    Sort Method: quicksort  Memory: 150kB
+                    Buffers: shared hit=2551
+                    ->  Hash Right Join  (cost=247.37..3003.36 rows=4857 width=30) (actual rows=1849.00 loops=1)
+                          Hash Cond: (e.board_id = b.board_id)
+                          Buffers: shared hit=2551
+                          ->  Bitmap Heap Scan on board_event e  (cost=245.23..2916.22 rows=9714 width=16) (actual rows=9240.00 loops=1)
+                                Recheck Cond: ((occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at < '2026-12-01 00:00:00+00'::timestamp with time zone) AND (event_code = ANY ('{object_edit,object_move}'::text[])))
+                                Heap Blocks: exact=2500
+                                Buffers: shared hit=2549
+                                ->  Bitmap Index Scan on board_event_edits_board_time_idx  (cost=0.00..242.80 rows=9714 width=0) (actual rows=9240.00 loops=1)
+                                      Index Cond: ((occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at < '2026-12-01 00:00:00+00'::timestamp with time zone))
+                                      Index Searches: 4
+                                      Buffers: shared hit=49
+                          ->  Hash  (cost=2.11..2.11 rows=2 width=18) (actual rows=3.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=2
+                                ->  Nested Loop  (cost=0.00..2.11 rows=2 width=18) (actual rows=3.00 loops=1)
+                                      Join Filter: (w.workspace_id = b.workspace_id)
+                                      Rows Removed by Join Filter: 1
+                                      Buffers: shared hit=2
+                                      ->  Seq Scan on workspace w  (cost=0.00..1.02 rows=1 width=4) (actual rows=1.00 loops=1)
+                                            Filter: (slug = 'school'::text)
+                                            Rows Removed by Filter: 1
+                                            Buffers: shared hit=1
+                                      ->  Seq Scan on board b  (cost=0.00..1.04 rows=4 width=22) (actual rows=4.00 loops=1)
+                                            Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.116 ms
+Execution Time: 1.473 ms

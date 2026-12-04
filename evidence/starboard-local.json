@@ -1,0 +1,17 @@
+{
+  "source_kind": "Локальная копия SQLite для проверки миграции StarBoard",
+  "snapshot_label": "migration-2026-09-17",
+  "queried_on": "2026-12-04",
+  "boards": 2,
+  "saved_versions": 3,
+  "distribution": [
+    {
+      "version_count": 0,
+      "board_count": 1
+    },
+    {
+      "version_count": 3,
+      "board_count": 1
+    }
+  ]
+}
